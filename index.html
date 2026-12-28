@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lusegro Upholstery — Argao &amp; Boracay</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #1b2420;
+      --muted: #526059;
+      --accent: #1f4e46;
+      --accent-soft: #e6efec;
+      --border: #dcd7cc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 3rem 1.25rem;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 0.5rem;
+    }
+    h1 { margin: 0 0 0.75rem; font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.15; }
+    .lead { max-width: 62ch; opacity: 0.92; margin: 0 0 1.5rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn-primary { background: #fff; color: var(--accent); }
+    .btn-ghost { border: 1px solid rgba(255,255,255,0.45); color: #fff; }
+    main { padding: 2.25rem 1.25rem 3.5rem; }
+    section { margin-bottom: 2.5rem; }
+    h2 { font-size: 1.35rem; margin: 0 0 1rem; color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+    }
+    .card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.6rem; }
+    .photo-slot {
+      aspect-ratio: 16 / 10;
+      background: var(--accent-soft);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    .photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .guardrails {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+    }
+    .pill-box {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.95rem 1.1rem;
+      border-radius: 6px;
+    }
+    .swatch-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0;
+      list-style: none;
+      margin: 0;
+    }
+    .swatch-list a {
+      display: inline-block;
+      padding: 0.4rem 0.7rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.6rem;
+    }
+    summary { font-weight: 600; cursor: pointer; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem; }
+    .footer-links a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Argao, Malay, Aklan &bull; Boracay Service</div>
+      <h1>Lusegro Upholstery</h1>
+      <p class="lead">
+        Custom hospitality seating, marine and watercraft covers, outdoor weather enclosures,
+        and transport upholstery built for coastal durability.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#dm-intake">Request a Quote via DM</a>
+        <a class="btn btn-ghost" href="estimator.html">Open Price Estimator</a>
+        <a class="btn btn-ghost" href="lusegro_upholstery_master_catalog.pdf">Catalog PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="lanes">
+      <h2>Service Lanes &amp; Proof of Work</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="photo-slot">
+            <img src="assets/lane-marine.jpg" alt="Marine seating and weather cover work" onerror="this.remove(); this.parentElement.textContent='Add assets/lane-marine.jpg';" />
+          </div>
+          <h3>Marine &amp; Watercraft</h3>
+          <div class="meta">Lead: Peter Paul &bull; Typical lead: 3 days–3 weeks</div>
+          <p>Speedboat seats, captain chairs, jetski cushions, marine rain covers, and safety gear.</p>
+        </article>
+
+        <article class="card">
+          <div class="photo-slot">
+            <img src="assets/lane-commercial.jpg" alt="Resort and commercial sofa re-upholstery" onerror="this.remove(); this.parentElement.textContent='Add assets/lane-commercial.jpg';" />
+          </div>
+          <h3>Commercial &amp; Hospitality</h3>
+          <div class="meta">Lead: Anthony &bull; Typical lead: 2 days–2+ weeks</div>
+          <p>Resort sofa covers, villa cushions, dining seating, frame repairs, and refinishing.</p>
+        </article>
+
+        <article class="card">
+          <div class="photo-slot">
+            <img src="assets/lane-outdoor.jpg" alt="Outdoor canopies and equipment covers" onerror="this.remove(); this.parentElement.textContent='Add assets/lane-outdoor.jpg';" />
+          </div>
+          <h3>Outdoor Enclosures</h3>
+          <div class="meta">Custom 3D fit &bull; Typical lead: 3 days–2 weeks</div>
+          <p>Shade sails, panel canopies, windbreakers, and fitted equipment or machine covers.</p>
+        </article>
+
+        <article class="card">
+          <div class="photo-slot">
+            <img src="assets/lane-vehicle.jpg" alt="Vehicle and e-trike seat upholstery" onerror="this.remove(); this.parentElement.textContent='Add assets/lane-vehicle.jpg';" />
+          </div>
+          <h3>Vehicle Upholstery</h3>
+          <div class="meta">Shop &amp; fleet &bull; Typical lead: 1–7 days</div>
+          <p>Auto leatherette rows, e-trike sets, tricycle seats and trapals, and tour fleet repairs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="guardrails">
+      <h2>Booking &amp; Logistics Guardrails</h2>
+      <div class="guardrails">
+        <div class="pill-box">
+          <strong>50 / 50 Payment Terms</strong>
+          <p>50% down payment to queue cutting or procurement; 50% balance before dispatch or installation.</p>
+        </div>
+        <div class="pill-box">
+          <strong>Itemized Boracay Freight</strong>
+          <p>Cross-island ferry, cargo handling, and site-service transit are itemized separately from shop rates.</p>
+        </div>
+        <div class="pill-box">
+          <strong>Indicative Estimates Only</strong>
+          <p>Online figures are starting guides; final <code>LUQ-YYYY-XX</code> quotes confirm fabric, foam, and scope.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="materials">
+      <h2>Verified Reference Swatches</h2>
+      <p class="meta">External manufacturer pages for material reference (confirm exact roll availability before deposit):</p>
+      <ul class="swatch-list">
+        <li><a href="https://www.trivantage.com/sunbrella-horizon-732607" target="_blank" rel="noopener">Horizon Capriccio Toast (10200-0007)</a></li>
+        <li><a href="https://www.trivantage.com/sunbrella-fabric-awning-marine-basil-46-in-style-4688-item-874688" target="_blank" rel="noopener">Basil 46" (4688-0000)</a></li>
+        <li><a href="https://www.trivantage.com/sunbrella-fabric-awning-marine-silica-dune-46-in-style-4859-874859-item" target="_blank" rel="noopener">Silica Dune 46" (4859-0000)</a></li>
+        <li><a href="https://www.trivantage.com/sunbrella-fabric-awning-marine-silica-charcoal-46-in-style-4897-item-874897" target="_blank" rel="noopener">Silica Charcoal 46" (4897-0000)</a></li>
+        <li><a href="https://global.sunbrella.com/en-us/fabrics/item/2109/SUNTT-5031-152/Marine-Blue-Plus" target="_blank" rel="noopener">Marine Blue Plus 60" (5031-0003)</a></li>
+        <li><a href="https://global.sunbrella.com/en-us/fabrics/item/376/6078-0000/Marine-Blue" target="_blank" rel="noopener">Marine Blue 60" (6078-0000)</a></li>
+      </ul>
+    </section>
+
+    <section id="dm-intake">
+      <h2>How to Request a Quote (3-Step DM)</h2>
+      <div class="card">
+        <p>Message our Facebook Page with these three details so we can prepare your <code>LUQ-YYYY-XX</code> quote:</p>
+        <ol>
+          <li><strong>Photo</strong> of the item or area (plus any existing damage).</li>
+          <li><strong>Rough measurements &amp; quantity</strong> (seats, panels, or linear size).</li>
+          <li><strong>Fulfillment</strong>: Argao shop drop-off or Boracay / cross-island delivery.</li>
+        </ol>
+        <p class="meta">Replace <code>#</code> below with your live Facebook Page URL before publishing.</p>
+        <a class="btn btn-primary" style="background: var(--accent); color: #fff;" href="#" target="_blank" rel="noopener">Message on Facebook</a>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Consistent FAQ</h2>
+      <details>
+        <summary>Do you accept labor-only projects?</summary>
+        <p>We primarily provide materials and labor together. Labor-only requests may be considered for qualifying bulk or home-service orders after scope review.</p>
+      </details>
+      <details>
+        <summary>Can I supply my own fabric?</summary>
+        <p>Yes—clients may provide their own fabric, or Lusegro can source options and share samples.</p>
+      </details>
+      <details>
+        <summary>Where do you operate?</summary>
+        <p>Our shop is in Argao, Malay, Aklan (near Malay Eco Park), and we service Boracay and nearby areas with itemized transit.</p>
+      </details>
+      <details>
+        <summary>Do you repair weaving?</summary>
+        <p>No—we focus on leatherette, vinyl, marine canvas, and fabric upholstery.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>Lusegro Upholstery &bull; Argao, Malay, Aklan &bull; Contacts: +63 921 661 8011 / +63 963 112 2737</div>
+      <div class="footer-links">
+        <a href="estimator.html">Estimator</a>
+        <a href="admin.html">Local Admin (Private CSV)</a>
+        <a href="lusegro_upholstery_master_catalog.pdf">Master Catalog PDF</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

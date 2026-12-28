@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lusegro Upholstery — Local Admin Dashboard</title>
+  <style>
+    :root {
+      --bg: #f4f5f2;
+      --surface: #ffffff;
+      --ink: #1b2420;
+      --muted: #526059;
+      --accent: #1f4e46;
+      --accent-soft: #e6efec;
+      --warn-bg: #fff6e5;
+      --warn-border: #d99b26;
+      --border: #d8ddd8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 1.5rem 1.25rem;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    header a { color: #dceae6; text-decoration: none; font-size: 0.9rem; }
+    h1 { margin: 0.35rem 0 0.2rem; font-size: 1.65rem; }
+    .sub { font-size: 0.9rem; opacity: 0.9; }
+    main { padding: 1.5rem 1.25rem 3rem; }
+    .banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .kpi .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 1.45rem; font-weight: 700; color: var(--accent); margin-top: 0.2rem; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+    @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 0.5rem 0.55rem; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+    .flag { color: #8a4b00; font-weight: 600; }
+    .upload-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    input[type="file"] { font-size: 0.9rem; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="index.html">&larr; Back to Brochure</a>
+      <h1>Lusegro Upholstery — Local Admin Dashboard</h1>
+      <div class="sub">Read-only, browser-local view. Do not commit live financial CSVs to a public GitHub Pages repo.</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="banner">
+      <strong>Privacy &amp; Hygiene Guardrail:</strong> Preloaded figures below reflect your workspace snapshot for local review only. Load fresh CSVs in your browser to inspect updates, and keep raw ledgers out of public commits.
+    </div>
+
+    <section class="card">
+      <h2>Load Local CSV Exports (Optional Override)</h2>
+      <div class="upload-row">
+        <label class="muted">Financial_Ledger CSV: <input id="flFile" type="file" accept=".csv" /></label>
+        <label class="muted">Quotation_Details CSV: <input id="qdFile" type="file" accept=".csv" /></label>
+        <label class="muted">Attendance_Log CSV: <input id="attFile" type="file" accept=".csv" /></label>
+      </div>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi"><div class="label">Ledger Cash In (Snapshot)</div><div class="val" id="kpiIn">₱0</div></div>
+      <div class="kpi"><div class="label">Ledger Cash Out (Snapshot)</div><div class="val" id="kpiOut">₱0</div></div>
+      <div class="kpi"><div class="label">Net Cash (Snapshot)</div><div class="val" id="kpiNet">₱0</div></div>
+      <div class="kpi"><div class="label">Data Hygiene Alerts</div><div class="val" id="kpiAlerts">0</div></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>Monthly Ledger Rollup</h2>
+        <table id="monthlyTable">
+          <thead><tr><th>Period</th><th>Cash In</th><th>Cash Out</th><th>Net</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Hygiene &amp; Outlier Alerts</h2>
+        <ul id="alertList" style="margin:0; padding-left:1.15rem;"></ul>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>AppSheet Financial_Ledger Rows</h2>
+      <table id="flTable">
+        <thead><tr><th>Date</th><th>Job_ID</th><th>Amount</th><th>Type</th><th>Notes</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>AppSheet Quotation_Details Rows</h2>
+      <table id="qdTable">
+        <thead><tr><th>Date</th><th>Quote_ID</th><th>Company</th><th>Name</th><th>Status</th><th>Total Price</th><th>Flag</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Attendance_Log Rows</h2>
+      <pre id="attPre" class="muted" style="white-space:pre-wrap; margin:0;"></pre>
+    </section>
+  </main>
+
+  <script>
+    const INITIAL_MONTHLY = [{"period": "Jun-Jul", "in": 170250.0, "out": 91852.0, "net": 78398.0}, {"period": "Aug", "in": 0.0, "out": 240.0, "net": -240.0}, {"period": "Sep", "in": 15000.0, "out": 18175.0, "net": -3175.0}, {"period": "Oct", "in": 23120.0, "out": 33954.0, "net": -10834.0}, {"period": "Nov", "in": 54800.0, "out": 38079.0, "net": 16721.0}, {"period": "Dec", "in": 2000.0, "out": 8430.0, "net": -6430.0}, {"period": "Jan_2026", "in": 85000.0, "out": 31699.0, "net": 53301.0}];
+    let FL = [{"Date": "2026-10-06", "Transaction_ID": "36371a23", "Job_ID": "LUP-009", "Amount": 10000, "Type": "Income", "Receipt Photo": "", "Notes": "Dining Sofa Reupholstery DP"}, {"Date": "2026-10-06", "Transaction_ID": "0aa322c6", "Job_ID": "LUP-009", "Amount": 8000, "Type": "Expense", "Receipt Photo": "", "Notes": "Dining Sofa Reupholstery Materials"}, {"Date": "2026-10-06", "Transaction_ID": "03d90fda", "Job_ID": "LUP-009", "Amount": 200, "Type": "", "Receipt Photo": "", "Notes": "Boracay Service"}];
+    let QD = [{"Date": "2026-10-05", "Quote_ID": "LUQ-2026-24", "Job_ID": "194cea6b", "Company": "Bartolo Hotel", "Name": "Jerald Coching", "Status": "On going", "Total Price": 1000000000.0}, {"Date": "2026-10-06", "Quote_ID": "LUQ-2026-22", "Job_ID": "LUP-009", "Company": "VBoutique", "Name": "Marigold Martinez", "Status": "Accepted", "Total Price": 20000.0}, {"Date": "2026-10-07", "Quote_ID": "LUP-10", "Job_ID": "LJWS", "Company": "White Sand", "Name": "Ma'am Dianne", "Status": "Accepted", "Total Price": 24500.0}];
+    let ATT = [{"Log ID": "b4efb756", "Timestamp": "2026-09-28 08:41:49", "Employee ID": "EMP-003", "Action": "Clock In"}];
+
+    const fmt = n => '₱' + Math.round(Number(n) || 0).toLocaleString('en-PH');
+
+    function parseCsv(text) {
+      const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length < 2) return [];
+      const splitRow = row => {
+        const out = [];
+        let cur = '', q = false;
+        for (let i = 0; i < row.length; i++) {
+          const ch = row[i];
+          if (ch === '"') { q = !q; }
+          else if (ch === ',' && !q) { out.push(cur.trim()); cur = ''; }
+          else { cur += ch; }
+        }
+        out.push(cur.trim());
+        return out;
+      };
+      const headers = splitRow(lines[0]);
+      return lines.slice(1).map(l => {
+        const vals = splitRow(l);
+        const obj = {};
+        headers.forEach((h, i) => obj[h] = vals[i] ?? '');
+        return obj;
+      });
+    }
+
+    function render() {
+      const totIn = INITIAL_MONTHLY.reduce((s, r) => s + r.in, 0);
+      const totOut = INITIAL_MONTHLY.reduce((s, r) => s + r.out, 0);
+      const totNet = totIn - totOut;
+
+      const mBody = document.querySelector('#monthlyTable tbody');
+      mBody.innerHTML = INITIAL_MONTHLY.map(r =>
+        `<tr><td>${r.period}</td><td>${fmt(r.in)}</td><td>${fmt(r.out)}</td><td>${fmt(r.net)}</td></tr>`
+      ).join('');
+
+      const alerts = [];
+      const flBody = document.querySelector('#flTable tbody');
+      flBody.innerHTML = FL.map(r => {
+        const typeVal = (r.Type || '').trim();
+        if (!typeVal) alerts.push(`Financial_Ledger row ${r.Transaction_ID || '(no ID)'} has blank Type (Notes: ${r.Notes || ''}).`);
+        return `<tr><td>${r.Date || ''}</td><td>${r.Job_ID || ''}</td><td>${fmt(r.Amount)}</td><td>${typeVal || '<span class="flag">BLANK</span>'}</td><td>${r.Notes || ''}</td></tr>`;
+      }).join('');
+
+      const qdBody = document.querySelector('#qdTable tbody');
+      qdBody.innerHTML = QD.map(r => {
+        const p = Number(String(r['Total Price'] || '0').replace(/[^0-9.-]/g, '')) || 0;
+        let flag = 'OK';
+        if (p > 10000000) {
+          flag = '<span class="flag">OUTLIER (&gt;₱10M)</span>';
+          alerts.push(`Quotation ${r.Quote_ID || ''} (${r.Company || ''}) has extreme Total Price: ${fmt(p)}.`);
+        }
+        return `<tr><td>${r.Date || ''}</td><td>${r.Quote_ID || ''}</td><td>${r.Company || ''}</td><td>${r.Name || ''}</td><td>${r.Status || ''}</td><td>${fmt(p)}</td><td>${flag}</td></tr>`;
+      }).join('');
+
+      document.getElementById('kpiIn').textContent = fmt(totIn);
+      document.getElementById('kpiOut').textContent = fmt(totOut);
+      document.getElementById('kpiNet').textContent = fmt(totNet);
+      document.getElementById('kpiAlerts').textContent = String(alerts.length);
+
+      document.getElementById('alertList').innerHTML = alerts.length
+        ? alerts.map(a => `<li>${a}</li>`).join('')
+        : '<li>No hygiene anomalies detected in loaded rows.</li>';
+
+      document.getElementById('attPre').textContent = JSON.stringify(ATT, null, 2);
+    }
+
+    function bindFile(inputId, setter) {
+      document.getElementById(inputId).addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => { setter(parseCsv(String(reader.result || ''))); render(); };
+        reader.readAsText(file);
+      });
+    }
+
+    bindFile('flFile', rows => FL = rows);
+    bindFile('qdFile', rows => QD = rows);
+    bindFile('attFile', rows => ATT = rows);
+
+    render();
+  </script>
+</body>
+</html>
