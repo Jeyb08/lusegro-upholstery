@@ -1,233 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lusegro Upholstery — Price Estimator</title>
-  <style>
-    :root {
-      --bg: #f6f4ef;
-      --surface: #ffffff;
-      --ink: #1b2420;
-      --muted: #526059;
-      --accent: #1f4e46;
-      --accent-soft: #e6efec;
-      --border: #dcd7cc;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-    }
-    header {
-      background: var(--accent);
-      color: #fff;
-      padding: 1.75rem 1.25rem;
-    }
-    .wrap { max-width: 980px; margin: 0 auto; }
-    header a { color: #dceae6; text-decoration: none; font-size: 0.9rem; }
-    h1 { margin: 0.4rem 0 0.25rem; font-size: 1.75rem; }
-    main { padding: 1.75rem 1.25rem 3rem; display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 1.25rem; }
-    @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.15rem;
-    }
-    h2 { margin: 0 0 0.9rem; font-size: 1.15rem; color: var(--accent); }
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin-top: 0.75rem; margin-bottom: 0.25rem; }
-    select, input {
-      width: 100%;
-      padding: 0.55rem 0.65rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.95rem;
-      background: #fff;
-    }
-    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    .note { font-size: 0.83rem; color: var(--muted); margin-top: 0.35rem; }
-    .summary-line {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.45rem 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 0.94rem;
-    }
-    .summary-line.total { font-weight: 700; font-size: 1.08rem; border-bottom: 2px solid var(--accent); }
-    .guardrail {
-      margin-top: 0.9rem;
-      background: var(--accent-soft);
-      padding: 0.75rem 0.9rem;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      color: var(--ink);
-    }
-    button {
-      margin-top: 0.9rem;
-      width: 100%;
-      padding: 0.7rem 1rem;
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-    pre {
-      margin-top: 0.75rem;
-      background: #151c19;
-      color: #eef5f2;
-      padding: 0.85rem;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lusegro Upholstery — Sofa Price Estimator</title>
+<style>
+:root{--bg:#f6f4ef;--surface:#fff;--ink:#1b2420;--muted:#526059;--accent:#1f4e46;--soft:#e6efec;--border:#dcd7cc}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--accent);color:#fff;padding:1.75rem 1.25rem}
+.wrap{max-width:980px;margin:0 auto}
+header a{color:#dceae6;text-decoration:none;font-size:.9rem}
+h1{margin:.4rem 0 .25rem;font-size:1.75rem}
+main{padding:1.75rem 1.25rem 3rem;display:grid;grid-template-columns:1.25fr .9fr;gap:1.25rem;align-items:start}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.15rem}
+h2{margin:1.2rem 0 .3rem;font-size:1.15rem;color:var(--accent)}
+h2:first-child{margin-top:0}
+label{display:block;font-size:.88rem;font-weight:600;margin:.75rem 0 .25rem}
+select,input{width:100%;padding:.55rem .65rem;border:1px solid var(--border);border-radius:6px;font-size:.95rem;background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;align-items:end}
+.note{font-size:.83rem;color:var(--muted);margin-top:.35rem}
+.line{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px dashed var(--border);font-size:.94rem}
+.total{font-weight:700;font-size:1.08rem;border-bottom:2px solid var(--accent)}
+.guardrail{margin-top:.9rem;background:var(--soft);padding:.75rem .9rem;border-radius:8px;font-size:.86rem}
+button{margin-top:.9rem;width:100%;padding:.7rem 1rem;background:var(--accent);color:#fff;border:0;border-radius:6px;font-weight:600;cursor:pointer;font-size:.95rem}
+pre{background:#151c19;color:#eef5f2;padding:.85rem;border-radius:8px;font-size:.82rem;white-space:pre-wrap;word-break:break-word}
+</style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <a href="index.html">&larr; Back to Brochure</a>
-      <h1>Lusegro Upholstery — Indicative Price Estimator</h1>
-      <div>Starting estimate only; final <code>LUQ-YYYY-XX</code> quotes confirm fabric, foam, and scope.</div>
-    </div>
-  </header>
+<header><div class="wrap">
+<a href="index.html">&larr; Back to Brochure</a>
+<h1>Lusegro Upholstery — Sofa Price Estimator</h1>
+<div>Starting estimate only. Your final quote follows photos, measurements and inspection.</div>
+</div></header>
 
-  <main class="wrap">
-    <section class="card">
-      <h2>1. Service &amp; Scope</h2>
-      <label for="serviceSelect">Catalog Service</label>
-      <select id="serviceSelect"></select>
-      <div id="serviceNotes" class="note"></div>
+<main class="wrap">
+<section class="card">
+<h2>Your sofa</h2>
+<div class="row2">
+<div><label for="size">Sofa size</label><select id="size"></select></div>
+<div><label for="qty">Quantity</label><input id="qty" type="number" min="1" value="1"></div>
+</div>
+<label for="tier">Fabric quality</label>
+<select id="tier"><option>Standard (Leather Touch)</option><option>Economic</option><option>Premium</option></select>
+<div class="note">Prices are for recovering our standard rolled-arm design.</div>
 
-      <div class="row2">
-        <div>
-          <label for="qtyInput">Quantity (<span id="unitLabel">Units</span>)</label>
-          <input id="qtyInput" type="number" min="1" step="1" value="1" />
-        </div>
-        <div>
-          <label for="tierSelect">Material / Tier Multiplier</label>
-          <select id="tierSelect">
-            <option value="1">1.00x — Standard / Baseline</option>
-            <option value="1.35">1.35x — Upgraded Tier (e.g., Italian Leather)</option>
-            <option value="1.6">1.60x — Premium Tier (e.g., Japan Leather)</option>
-          </select>
-        </div>
-      </div>
+<h2>Foam</h2>
+<label for="foam">Old foam</label>
+<select id="foam"><option value="keep">Keep it</option><option value="replace">Replace it</option></select>
+<div id="pads">
+<div class="note">Or keep sound old foam and add new padding on top.</div>
+<label for="thick">Padding thickness</label>
+<select id="thick"><option value="0">1 inch</option><option value="1">2 inches</option></select>
+<div class="row2">
+<div><label for="pSeat">Seats</label><input id="pSeat" type="number" min="0" value="0"></div>
+<div><label for="pBack">Backrests</label><input id="pBack" type="number" min="0" value="0"></div>
+</div>
+<label for="pArm">Arms</label><input id="pArm" type="number" min="0" value="0">
+</div>
 
-      <div class="row2">
-        <div>
-          <label for="fabricMeters">Optional SOP Fabric / Leatherette (m)</label>
-          <input id="fabricMeters" type="number" min="0" step="0.5" value="0" />
-          <div class="note">SOP rate: ₱450 / m</div>
-        </div>
-        <div>
-          <label for="vinylMeters">Optional S200 / Marine Vinyl (m)</label>
-          <input id="vinylMeters" type="number" min="0" step="0.5" value="0" />
-          <div class="note">SOP rate: ₱350 / m</div>
-        </div>
-      </div>
+<h2>Design extras</h2>
+<div class="row2" id="extras"></div>
 
-      <div class="row2">
-        <div>
-          <label for="foamSheets">Optional Uratex 3" Foam Sheets</label>
-          <input id="foamSheets" type="number" min="0" step="1" value="0" />
-          <div class="note">SOP rate: ₱1,200 / sheet</div>
-        </div>
-        <div>
-          <label for="freightInput">Itemized Boracay / Transit Freight (₱)</label>
-          <input id="freightInput" type="number" min="0" step="100" value="0" />
-          <div class="note">Pass-through logistics line</div>
-        </div>
-      </div>
+<h2>Schedule and delivery</h2>
+<label for="rush">Turnaround</label>
+<select id="rush">
+<option value="0">Regular, about 1 week</option>
+<option value="0.2">Rush, 4–5 days (+20%)</option>
+<option value="0.35">Express, 3 days or less (+35%)</option>
+</select>
+<label for="freight">Transport or freight (₱)</label>
+<input id="freight" type="number" min="0" step="100" value="0">
+<label for="client">Your name or project</label>
+<input id="client" type="text">
+</section>
 
-      <label for="clientInput">Client / Project Label (for DM Summary)</label>
-      <input id="clientInput" type="text" placeholder="e.g., V Boutique — Sofa Covers" />
-    </section>
+<section class="card">
+<h2>Estimate</h2>
+<div id="lines"></div>
+<div class="line total"><span>Estimated total</span><strong id="total"></strong></div>
+<div class="line"><span>50% down payment</span><strong id="dp"></strong></div>
+<div class="line"><span>50% balance before dispatch</span><strong id="bal"></strong></div>
+<div class="guardrail">50% down payment is required before cutting or buying materials. Transport is listed separately. Rush and express depend on our schedule.</div>
+<button id="copy" type="button">Copy quote summary</button>
+<pre id="text"></pre>
+</section>
+</main>
 
-    <section class="card">
-      <h2>2. Estimate &amp; Payment Split</h2>
-      <div class="summary-line"><span>Base Service Subtotal</span><strong id="baseSubtotal">₱0</strong></div>
-      <div class="summary-line"><span>Optional Material Add-ons</span><strong id="addonSubtotal">₱0</strong></div>
-      <div class="summary-line"><span>Boracay / Transit Freight</span><strong id="freightSubtotal">₱0</strong></div>
-      <div class="summary-line total"><span>Indicative Total</span><strong id="grandTotal">₱0</strong></div>
-      <div class="summary-line"><span>50% Down Payment (to Queue)</span><strong id="dpAmount">₱0</strong></div>
-      <div class="summary-line"><span>50% Balance (Before Dispatch)</span><strong id="balAmount">₱0</strong></div>
+<script>
+// Client prices only. Never put costs, wages or markup in this file.
+const SOFAS=[
+ {name:"1-seater (95 cm)",price:9850,foam:1500},
+ {name:"2-seater (150 cm)",price:14900,foam:2950},
+ {name:"3-seater (200 cm)",price:19550,foam:4400}];
+// Fill in Economic and Premium prices (1, 2, 3-seater) to switch them on.
+const TIERS={1:[null,null,null],2:[null,null,null]};
+const PADS={pSeat:["Seat padding",[450,700]],pBack:["Backrest padding",[400,550]],pArm:["Arm padding",[300,400]]};
+const EXTRAS=[
+ ["Button tufting (sets of 10)",1250],["Diamond tufting (backrest seats)",3500],
+ ["Extra stitched channels (backrests)",750],["Contrast piping (seats)",800],
+ ["Two-tone fabric (seats)",850],["Nailhead trim (pairs of arms)",1000],["Skirt (seats)",1700]];
 
-      <div class="guardrail">
-        <strong>Guardrail:</strong> 50% down payment required before cutting or procurement; Boracay freight is itemized separately.
-      </div>
+const $=id=>document.getElementById(id);
+const fmt=n=>"₱"+Math.round(n).toLocaleString("en-PH");
+const num=id=>Math.max(0,Math.floor(Number($(id).value)||0));
+SOFAS.forEach((s,i)=>$("size").add(new Option(s.name,i)));
+EXTRAS.forEach((e,i)=>$("extras").insertAdjacentHTML("beforeend",
+ `<div><label for="x${i}">${e[0]}<br><span class="note">${fmt(e[1])} each</span></label><input id="x${i}" type="number" min="0" value="0"></div>`));
 
-      <button id="copyBtn" type="button">Copy DM Quote Summary</button>
-      <pre id="quoteText"></pre>
-    </section>
-  </main>
-
-  <script>
-    const CATALOG = [{"id": "MAR-01", "category": "Marine & Watercraft", "name": "Speedboat Seat Covers & Cushion Repair", "unit": "Per Seat", "base_price": 1350.0, "notes": "Base rate per cushion/seat repair"}, {"id": "MAR-02", "category": "Marine & Watercraft", "name": "Speedboat Backrest & Interior Repair", "unit": "Per Panel", "base_price": 1500.0, "notes": "Tailored interior refurbishment"}, {"id": "MAR-03", "category": "Marine & Watercraft", "name": "Speedboat Rain & Protective Covers", "unit": "Per Sq Ft", "base_price": 160.0, "notes": "Combination seat & rain cover"}, {"id": "MAR-04", "category": "Marine & Watercraft", "name": "Canopy & Roofing Fabrication", "unit": "Per Sq Ft", "base_price": 140.0, "notes": "Large canopy panel covers"}, {"id": "MAR-05", "category": "Marine & Watercraft", "name": "Windshield & Trapal Replacement", "unit": "Per Panel", "base_price": 2200.0, "notes": "Clear windshields & side enclosures"}, {"id": "MAR-06", "category": "Marine & Watercraft", "name": "Water Sports Gear & Equipment", "unit": "Per Unit", "base_price": 850.0, "notes": "Life jackets, jet ski seats, parasail cushions"}, {"id": "MAR-07", "category": "Marine & Watercraft", "name": "Custom Marine Life Jacket Fabrication & Repair", "unit": "Per Unit", "base_price": 950.0, "notes": "Commercial grade life jacket fabrication & repair"}, {"id": "COM-01", "category": "Commercial & Hospitality", "name": "Sofa Covers & Reupholstery", "unit": "Per Linear Ft", "base_price": 1200.0, "notes": "Custom sofa covers & full upholstery"}, {"id": "COM-02", "category": "Commercial & Hospitality", "name": "Sofa Beds (Villa & Suite Class)", "unit": "Per Unit", "base_price": 12000.0, "notes": "Villa & suite hotel furniture"}, {"id": "COM-03", "category": "Commercial & Hospitality", "name": "Dining Chair Cushion Upholstery", "unit": "Per Chair", "base_price": 1250.0, "notes": "Round dining chair cushion"}, {"id": "COM-04", "category": "Commercial & Hospitality", "name": "Furniture Painting & Refinishing", "unit": "Per Chair", "base_price": 650.0, "notes": "Frame restoration & paint finish"}, {"id": "COM-05", "category": "Commercial & Hospitality", "name": "Sofa Frame Repairs", "unit": "Per Job", "base_price": 2500.0, "notes": "Structural repair & re-upholstery"}, {"id": "OUT-01", "category": "Outdoor Enclosures", "name": "Sun Shade Sails & Canopy Upholstery", "unit": "Per Sq Meter", "base_price": 1800.0, "notes": "Multi-panel shade structures"}, {"id": "OUT-02", "category": "Outdoor Enclosures", "name": "Commercial Windbreakers", "unit": "Per Panel", "base_price": 3500.0, "notes": "Large weather barrier panels"}, {"id": "OUT-03", "category": "Outdoor Enclosures", "name": "Equipment & Machine Covers", "unit": "Per Unit", "base_price": 2800.0, "notes": "Specialized machine protective covers"}, {"id": "VEH-01A", "category": "Vehicle Upholstery", "name": "Custom Auto Seats (German Leather)", "unit": "Per Row", "base_price": 3500.0, "notes": "1.0x Baseline economy grade"}, {"id": "VEH-01B", "category": "Vehicle Upholstery", "name": "Custom Auto Seats (Italian Leather)", "unit": "Per Row", "base_price": 4725.0, "notes": "1.35x Tier multiplier"}, {"id": "VEH-01C", "category": "Vehicle Upholstery", "name": "Custom Auto Seats (Japan Leather)", "unit": "Per Row", "base_price": 5600.0, "notes": "1.60x Tier multiplier"}, {"id": "VEH-02", "category": "Vehicle Upholstery", "name": "E-Trike & Tricycle Seat Covers", "unit": "Per Set", "base_price": 1800.0, "notes": "Full passenger & driver set"}, {"id": "VEH-03", "category": "Vehicle Upholstery", "name": "Tricycle & Motorcycle Covers (Trapal)", "unit": "Per Unit", "base_price": 850.0, "notes": "Weather cover & seat repadding"}, {"id": "VEH-04", "category": "Vehicle Upholstery", "name": "Tour & Fleet Vehicle Repairs", "unit": "Per Seat", "base_price": 1200.0, "notes": "Fleet maintenance & seat repair"}];
-    const RATE_FABRIC = 450;
-    const RATE_VINYL = 350;
-    const RATE_FOAM = 1200;
-
-    const sel = document.getElementById('serviceSelect');
-    CATALOG.forEach((it, idx) => {
-      const opt = document.createElement('option');
-      opt.value = idx;
-      opt.textContent = `${it.id} — ${it.name} (₱${it.base_price.toLocaleString()} / ${it.unit})`;
-      sel.appendChild(opt);
-    });
-
-    const fmt = n => '₱' + Math.round(n).toLocaleString('en-PH');
-
-    function recalc() {
-      const item = CATALOG[Number(sel.value) || 0];
-      document.getElementById('serviceNotes').textContent = item.notes ? `Note: ${item.notes}` : '';
-      document.getElementById('unitLabel').textContent = item.unit;
-
-      const qty = Math.max(0, Number(document.getElementById('qtyInput').value) || 0);
-      const mult = Number(document.getElementById('tierSelect').value) || 1;
-      const mFab = Math.max(0, Number(document.getElementById('fabricMeters').value) || 0);
-      const mVin = Math.max(0, Number(document.getElementById('vinylMeters').value) || 0);
-      const nFoam = Math.max(0, Number(document.getElementById('foamSheets').value) || 0);
-      const freight = Math.max(0, Number(document.getElementById('freightInput').value) || 0);
-
-      const base = item.base_price * qty * mult;
-      const addons = (mFab * RATE_FABRIC) + (mVin * RATE_VINYL) + (nFoam * RATE_FOAM);
-      const total = base + addons + freight;
-      const dp = total * 0.5;
-      const bal = total - dp;
-
-      document.getElementById('baseSubtotal').textContent = fmt(base);
-      document.getElementById('addonSubtotal').textContent = fmt(addons);
-      document.getElementById('freightSubtotal').textContent = fmt(freight);
-      document.getElementById('grandTotal').textContent = fmt(total);
-      document.getElementById('dpAmount').textContent = fmt(dp);
-      document.getElementById('balAmount').textContent = fmt(bal);
-
-      const client = (document.getElementById('clientInput').value || 'Inquiry').trim();
-      document.getElementById('quoteText').textContent =
-`Lusegro Upholstery — Indicative Estimate (${client})
-Service: ${item.id} ${item.name} x${qty} (${mult}x)
-Base: ${fmt(base)} | Add-ons: ${fmt(addons)} | Freight: ${fmt(freight)}
-Indicative Total: ${fmt(total)}
-Terms: 50% DP (${fmt(dp)}) to queue | 50% balance (${fmt(bal)}) before dispatch
-Note: Final LUQ-YYYY-XX quote subject to photo/measurement & material check.`;
-    }
-
-    ['serviceSelect','qtyInput','tierSelect','fabricMeters','vinylMeters','foamSheets','freightInput','clientInput']
-      .forEach(id => document.getElementById(id).addEventListener('input', recalc));
-    recalc();
-
-    document.getElementById('copyBtn').addEventListener('click', async () => {
-      const txt = document.getElementById('quoteText').textContent;
-      try { await navigator.clipboard.writeText(txt); alert('Quote summary copied.'); } catch {}
-    });
-  </script>
+function recalc(){
+ const i=+$("size").value,s=SOFAS[i],t=$("tier").selectedIndex,q=num("qty");
+ const price=t===0?s.price:TIERS[t][i];
+ const replace=$("foam").value==="replace";
+ $("pads").hidden=replace;
+ const items=[[`${s.name} recover, ${$("tier").value} x${q}`,price===null?null:price*q]];
+ if(replace) items.push([`New foam x${q}`,s.foam*q]);
+ else for(const id in PADS){const n=num(id);if(n)items.push([`${PADS[id][0]} ${$("thick").selectedIndex+1}" x${n}`,n*PADS[id][1][+$("thick").value]]);}
+ EXTRAS.forEach((e,k)=>{const n=num("x"+k);if(n)items.push([`${e[0]}: ${n}`,n*e[1]]);});
+ const ask=price===null;
+ const sub=items.reduce((a,x)=>a+(x[1]||0),0);
+ const rate=+$("rush").value;
+ if(rate&&!ask) items.push([`Rush surcharge ${rate*100}%`,sub*rate]);
+ const freight=num("freight");
+ if(freight) items.push(["Transport or freight",freight]);
+ const total=Math.round(sub*(1+rate))+freight,dp=Math.round(total/2);
+ const show=v=>ask?"For quotation":fmt(v);
+ $("lines").innerHTML=items.map(x=>`<div class="line"><span>${x[0]}</span><strong>${x[1]===null?"For quotation":fmt(x[1])}</strong></div>`).join("");
+ $("total").textContent=show(total);$("dp").textContent=show(dp);$("bal").textContent=show(total-dp);
+ $("text").textContent=`Lusegro Upholstery estimate (${$("client").value.trim()||"Inquiry"})
+${items.map(x=>`${x[0]}: ${x[1]===null?"For quotation":fmt(x[1])}`).join("\n")}
+Total: ${show(total)}
+50% down payment: ${show(dp)}, balance: ${show(total-dp)}
+Final quote subject to photos, measurements and material check.`;
+}
+document.querySelector("main").addEventListener("input",recalc);
+recalc();
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("text").textContent);$("copy").textContent="Copied";}
+ catch{$("copy").textContent="Select the text below to copy";}};
+</script>
 </body>
 </html>
